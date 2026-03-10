@@ -1,0 +1,21 @@
+.Container{
+    display: flex;
+    flex-direction: column;
+}
+.Text{
+    font-size: 100px;
+    text-align: center;
+    visibility: hidden;
+}
+#lose{
+    display: none;
+}
+.buttons{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+   align-content: center;
+}
+#retry{
+    visibility: hidden;
+}
