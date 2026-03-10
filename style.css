@@ -5,17 +5,18 @@
 .Text{
     font-size: 100px;
     text-align: center;
-    visibility: hidden;
+    
 }
-#lose{
-    display: none;
-}
+ .hidden{
+    display:none;
+ }
 .buttons{
     display: flex;
     flex-direction: row;
     gap: 30px;
    align-content: center;
 }
-#retry{
-    visibility: hidden;
+.Button{
+    Width:30vh;
+    height: 30vh;
 }

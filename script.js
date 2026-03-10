@@ -1,10 +1,10 @@
 const RockButton = document.querySelector('#rock')
 const PaperButton = document.querySelector('#paper')
 const ScissorsButton = document.querySelector('#scissors')
-const RetryButton = document.querySelector('#retry')
-const WinText = document.querySelector('#lose')
+const WinText = document.querySelector('#win')
 const TieText = document.querySelector('#tie')
-let Keepgoing= true;
+const LoseText = document.querySelector('#lose')
+let Counter = 0;
 
 function ComputerSelection() {
     let Selection="";
@@ -64,24 +64,51 @@ function Game(User,Computer) {
     }
     return Result;  
 }
+function ShowResult(Result) {
+    switch (Result) {
+        case "Tie":
+            Counter=0;
+            TieText.classList.remove('hidden');
+            LoseText.classList.add('hidden');
+            WinText.classList.add('hidden');
+        break;
+        case "Win":
+            Counter++;
+            TieText.classList.add('hidden');
+            LoseText.classList.add('hidden');
+            WinText.classList.remove('hidden');
+        break;
+        case "Lose":
+        Counter=0;
+            TieText.classList.add('hidden');
+            LoseText.classList.remove('hidden');
+            WinText.classList.add('hidden');
+        break;
+        
+    }
+    
+}
 let computerSelection;
 let UserSelection="";
 RockButton.addEventListener("click",()=> {
  UserSelection="Rock";
  computerSelection = ComputerSelection();
  let FinalResult=Game(UserSelection,computerSelection)
-console.log(FinalResult);
+ ShowResult(FinalResult);
+console.log(Counter);
 });
 PaperButton.addEventListener("click",()=> {
  UserSelection="Paper";
  computerSelection = ComputerSelection();
  let FinalResult=Game(UserSelection,computerSelection)
-console.log(FinalResult);
+ ShowResult(FinalResult);
+console.log(Counter);
 });
 ScissorsButton.addEventListener("click",()=> {
  UserSelection="Scissors";
  computerSelection = ComputerSelection();
  let FinalResult=Game(UserSelection,computerSelection)
-console.log(FinalResult);
+ ShowResult(FinalResult);
+console.log(Counter);
 });
 
