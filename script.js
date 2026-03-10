@@ -1,13 +1,13 @@
-const RockButton = document.getElementById('rock')
-const PaperButton = document.getElementById('paper')
-const ScissorsButton = document.getElementById('scissors')
-const RetryButton = document.getElementById('retry')
-const WinText = document.getElementById('win')
-const LoseText = document.getElementById('lose')
-const TieText = document.getElemtbyId('tie')
+const RockButton = document.querySelector('#rock')
+const PaperButton = document.querySelector('#paper')
+const ScissorsButton = document.querySelector('#scissors')
+const RetryButton = document.querySelector('#retry')
+const WinText = document.querySelector('#lose')
+const TieText = document.querySelector('#tie')
 let Keepgoing= true;
 
-function ComputerSelection(Selection) {
+function ComputerSelection() {
+    let Selection="";
     let numberselection= Math.floor(Math.random()*3 + 1);
     switch (numberselection) {
         case 1:
@@ -23,50 +23,65 @@ function ComputerSelection(Selection) {
     return Selection;
 }
 function Game(User,Computer) {
-    let Result="Idk"
     switch (User) {
         case "Rock":
-            if (Computer= "Rock") {
-               Result= "Tie";
-            } else if (Computer= "Paper") {
-                Result= "Lose";
-            } else if (Computer= "Scissors") {
-                Result= "Win";
+            if (Computer=== "Rock") {
+               let Result= "Tie";
+               return Result;
+            } else if (Computer=== "Paper") {
+                let Result= "Lose";
+                return Result;
+            } else if (Computer=== "Scissors") {
+                let Result= "Win";
+                return Result;
             } 
                 
             break;
         case "Paper":
-         if (Computer= "Rock") {
-                Result= "Win";
-            } else if (Computer= "Paper") {
-                Result= "Tie";
-            } else if (Computer= "Scissors") {
-                Result= "Lose";
+         if (Computer==="Rock") {
+                let Result= "Win";
+                return Result;
+            } else if (Computer=== "Paper") {
+                let Result= "Tie";
+                return Result;
+            } else if (Computer=== "Scissors") {
+               let Result= "Lose";
+               return Result;
             } 
         break;
         case "Scissors":
-         if (Computer= "Rock") {
-                Result= "Lose";
-            } else if (Computer= "Paper") {
-                Result= "Win";
-            } else if (Computer= "Scissors") {
-                Result= "Tie";
+         if (Computer=== "Rock") {
+                let Result= "Lose";
+                return Result;
+            } else if (Computer==="Paper") {
+                let Result= "Win";
+                return Result;
+            } else if (Computer==="Scissors") {
+                let Result= "Tie";
+                return Result;
             } 
             break;
     }
     return Result;  
 }
-while (Keepgoing=true) {
- let ComputerSelection = ComputerSelection();
+let computerSelection;
+let UserSelection="";
 RockButton.addEventListener("click",()=> {
-    let UserSelection="Rock";
+ UserSelection="Rock";
+ computerSelection = ComputerSelection();
+ let FinalResult=Game(UserSelection,computerSelection)
+console.log(FinalResult);
 });
 PaperButton.addEventListener("click",()=> {
-    let UserSelection="Paper";
+ UserSelection="Paper";
+ computerSelection = ComputerSelection();
+ let FinalResult=Game(UserSelection,computerSelection)
+console.log(FinalResult);
 });
 ScissorsButton.addEventListener("click",()=> {
-    let UserSelection="Scissors";
-});
-let FinalResult=Game(UserSelection,Selection)
+ UserSelection="Scissors";
+ computerSelection = ComputerSelection();
+ let FinalResult=Game(UserSelection,computerSelection)
 console.log(FinalResult);
-}
+});
+
