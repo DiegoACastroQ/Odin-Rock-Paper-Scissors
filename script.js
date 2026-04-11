@@ -6,6 +6,7 @@ const TieText = document.querySelector('#tie')
 const LoseText = document.querySelector('#lose')
 let Counter = 0;
 
+//Selection of Computer
 function ComputerSelection() {
     let Selection="";
     let numberselection= Math.floor(Math.random()*3 + 1);
@@ -22,6 +23,7 @@ function ComputerSelection() {
     }    
     return Selection;
 }
+//Game Logic
 function Game(User,Computer) {
     switch (User) {
         case "Rock":
@@ -64,6 +66,7 @@ function Game(User,Computer) {
     }
     return Result;  
 }
+//Layout
 function ShowResult(Result) {
     switch (Result) {
         case "Tie":
@@ -88,6 +91,7 @@ function ShowResult(Result) {
     }
     
 }
+// Event listeners
 let computerSelection;
 let UserSelection="";
 RockButton.addEventListener("click",()=> {
