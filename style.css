@@ -2,6 +2,48 @@
     display: flex;
     flex-direction: column;
 }
+
+.Counters, .hands{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+.Player-Container,.Computer-Container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.Result{
+    height: 50vh;
+}
+.hands img{
+    width: 40vh;
+    height: 40vh;
+    border-radius: 40%;
+}
+#computer-hand{
+   scale: -1 1;
+   
+}
+.animation-shake{
+    animation-duration: 2s;
+    animation-name: shake;
+    animation-iteration-count: 3;
+}
+@keyframes shake{
+    0%{
+
+    }
+    50%{
+        transform: rotate(70deg);
+    }
+    100%{
+        transform: rotate(1deg);
+    }
+    
+}
 .Text{
     font-size: 100px;
     text-align: center;
@@ -19,5 +61,5 @@
 }
 .Button{
     Width:30vh;
-    height: 20vh;
+    height: 10vh;
 }
