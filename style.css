@@ -1,6 +1,7 @@
 .Container{
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
 }
 
 .Counters, .hands{
@@ -28,7 +29,7 @@
    
 }
 .animation-shake{
-    animation-duration: 2s;
+    animation-duration: 1s;
     animation-name: shake;
     animation-iteration-count: 3;
 }
