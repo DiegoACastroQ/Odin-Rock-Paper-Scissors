@@ -9,6 +9,8 @@
     flex-direction: row;
     justify-content: space-between;
     padding: 0 20px;
+    flex: 1 1 auto;
+    
 }
 .Player-Container,.Computer-Container{
   display: flex;
@@ -20,6 +22,7 @@
     height: 50vh;
 }
 .hands img{
+    max-width:100%;
     width: 40vh;
     height: 40vh;
     border-radius: 40%;
